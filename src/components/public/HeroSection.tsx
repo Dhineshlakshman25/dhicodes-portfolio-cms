@@ -143,7 +143,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-pattern">
+    <section className="hero-cinematic-stage relative min-h-[92vh] flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-grid-pattern">
       {/* Dynamic Ambient Glows */}
       <div
         style={{
@@ -161,7 +161,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
       <div className="max-w-5xl mx-auto text-center flex flex-col items-center space-y-8 relative z-10 w-full">
         {/* Availability Badge */}
         <div
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm border backdrop-blur-md"
+          className="hero-entry hero-entry-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm border backdrop-blur-md"
           style={{
             backgroundColor: "color-mix(in srgb, var(--theme-surface) 75%, transparent)",
             borderColor: "color-mix(in srgb, var(--theme-primary) 30%, transparent)",
@@ -183,14 +183,14 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
 
         {/* Profile Card with Cover Banner & Floating Avatar */}
         <div
-          className="w-full max-w-4xl relative rounded-3xl overflow-hidden border shadow-2xl backdrop-blur-md"
+          className="hero-entry hero-entry-card w-full max-w-4xl relative rounded-3xl overflow-hidden border shadow-2xl backdrop-blur-md"
           style={{
             borderColor: "color-mix(in srgb, var(--theme-text) 12%, transparent)",
             backgroundColor: "color-mix(in srgb, var(--theme-surface) 70%, transparent)",
           }}
         >
           {/* Panoramic Cover Banner */}
-          <div className="relative w-full h-44 sm:h-56 md:h-64 overflow-hidden bg-gradient-to-r from-[var(--theme-primary)]/20 via-[var(--theme-secondary)]/15 to-[var(--theme-accent)]/20">
+          <div className="hero-cover-reveal hero-cover-sweep relative w-full h-44 sm:h-56 md:h-64 overflow-hidden bg-gradient-to-r from-[var(--theme-primary)]/20 via-[var(--theme-secondary)]/15 to-[var(--theme-accent)]/20">
             {profile?.cover_image_url ? (
               <SafeImage
                 src={profile.cover_image_url}
@@ -247,7 +247,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
           <div className="relative px-6 pb-6 pt-0 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 -mt-16 sm:-mt-20 z-20">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               {/* Avatar Container with glowing border */}
-              <div className="relative group">
+              <div className="hero-portrait-entry relative group">
                 <div
                   style={{
                     borderColor: "var(--theme-primary)",
@@ -284,7 +284,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
               </div>
 
               {/* Identity summary in header */}
-              <div className="space-y-1">
+              <div className="hero-entry hero-entry-identity space-y-1">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--theme-text)]">
                   {name}
                 </h2>
@@ -304,7 +304,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
             </div>
 
             {/* Quick Direct Actions on the Cover Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="hero-entry hero-entry-actions flex flex-wrap items-center justify-center gap-2">
               {whatsappUrl && (
                 <a
                   href={whatsappUrl}
@@ -355,27 +355,27 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
 
         {/* Headlines */}
         <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-70">
+          <div className="hero-entry hero-entry-kicker inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-70">
             <Terminal className="w-3.5 h-3.5" style={{ color: "var(--theme-primary)" }} />
             <span>Senior Software Engineer & Architect</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-[var(--theme-text)]">
+          <h1 className="hero-entry hero-entry-title text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-[var(--theme-text)]">
             Hi, I&apos;m{" "}
             <span className="text-gradient-accent">{name}</span>
           </h1>
 
-          <p className="text-lg sm:text-2xl font-semibold opacity-90 max-w-2xl mx-auto">
+          <p className="hero-entry hero-entry-role text-lg sm:text-2xl font-semibold opacity-90 max-w-2xl mx-auto">
             {title}
           </p>
 
-          <p className="text-sm sm:text-base opacity-75 max-w-2xl mx-auto leading-relaxed">
+          <p className="hero-entry hero-entry-tagline text-sm sm:text-base opacity-75 max-w-2xl mx-auto leading-relaxed">
             {tagline}
           </p>
         </div>
 
         {/* Quick Highlights Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs pt-1">
+        <div className="hero-entry hero-entry-highlights flex flex-wrap items-center justify-center gap-3 text-xs pt-1">
           <div
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl border backdrop-blur-sm"
             style={{
@@ -414,7 +414,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
         </div>
 
         {/* Main Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="hero-entry hero-entry-cta flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href="#projects"
             className="px-6 py-3 rounded-xl font-bold text-sm text-white shadow-lg flex items-center gap-2 transition hover:opacity-90 active:scale-95 cursor-pointer"
@@ -494,7 +494,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
         </div>
 
         {/* Tech Stack Marquee / Pills Bar */}
-        <div className="pt-6 w-full max-w-2xl">
+        <div className="hero-entry hero-entry-tech pt-6 w-full max-w-2xl">
           <span className="text-[11px] font-bold uppercase tracking-widest opacity-60 block mb-3">
             Core Production Technologies
           </span>
@@ -517,7 +517,7 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
 
         {/* Social Links Bar with Authentic Brand Icons */}
         {socialLinks.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="hero-entry hero-entry-social flex flex-wrap items-center justify-center gap-3 pt-2">
             {socialLinks.map((item) => (
               <SocialLink
                 key={item.id}

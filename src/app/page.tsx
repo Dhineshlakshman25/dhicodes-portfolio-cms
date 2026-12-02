@@ -11,6 +11,7 @@ import { RoadmapSection } from "@/components/public/RoadmapSection";
 import { BlogSection } from "@/components/public/BlogSection";
 import { ContactSection } from "@/components/public/ContactSection";
 import { Footer } from "@/components/public/Footer";
+import { ClickRipple } from "@/components/public/ClickRipple";
 import { api } from "@/lib/api-client";
 import { Loader2, Wrench, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -97,6 +98,7 @@ function PortfolioView({
         <span className="atmosphere-star atmosphere-star-six" />
         <span className="atmosphere-star atmosphere-star-seven" />
       </div>
+      <ClickRipple />
 
       {/* Sticky Blur Navbar with Light/Dark and Palette Switcher */}
       <Navbar
