@@ -2,20 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, FileDown, ExternalLink, FileText, Loader2, AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowLeft, FileDown, ExternalLink, FileText, Loader2, AlertCircle } from "lucide-react";
 import { api } from "@/lib/api-client";
-import { useTheme } from "@/context/ThemeContext";
+import type { Profile } from "@/modules/profile/domain/entities/Profile";
 
 export default function ResumePage() {
-  const [profile, setProfile] = useState<any>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [iframeLoading, setIframeLoading] = useState(true);
-  const { activeTheme } = useTheme();
 
   useEffect(() => {
     async function loadProfile() {
       try {
-        const res: any = await api.get("/api/profile");
+        const res = await api.get<Profile | null>("/api/profile");
         setProfile(res);
       } catch (err) {
         console.error("Failed to load profile:", err);
@@ -142,7 +141,7 @@ export default function ResumePage() {
             <div className="max-w-md">
               <h2 className="text-lg font-bold mb-1">No Resume Uploaded Yet</h2>
               <p className="text-xs sm:text-sm opacity-75 mb-6">
-                The resume document hasn't been uploaded to the CMS yet. Please upload it via the Admin Profile dashboard.
+                The resume document hasn&apos;t been uploaded to the CMS yet. Please upload it via the Admin Profile dashboard.
               </p>
               <div className="flex items-center justify-center gap-3">
                 <Link
