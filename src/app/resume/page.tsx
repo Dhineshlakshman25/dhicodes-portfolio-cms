@@ -51,6 +51,7 @@ export default function ResumePage() {
 
   return (
     <div
+      data-public-page
       className="min-h-screen flex flex-col transition-colors duration-300"
       style={{
         backgroundColor: "var(--theme-bg, #090d16)",

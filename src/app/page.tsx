@@ -11,7 +11,6 @@ import { RoadmapSection } from "@/components/public/RoadmapSection";
 import { BlogSection } from "@/components/public/BlogSection";
 import { ContactSection } from "@/components/public/ContactSection";
 import { Footer } from "@/components/public/Footer";
-import { ClickRipple } from "@/components/public/ClickRipple";
 import { api } from "@/lib/api-client";
 import { Wrench, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -78,6 +77,7 @@ function PortfolioView({
   return (
     <div
       id="portfolio-root"
+      data-public-page
       className="portfolio-page-enter relative isolate min-h-screen flex flex-col transition-colors duration-300 selection:bg-[var(--theme-primary)] selection:text-white"
       style={{
         backgroundColor: "var(--theme-bg)",
@@ -98,8 +98,6 @@ function PortfolioView({
         <span className="atmosphere-star atmosphere-star-six" />
         <span className="atmosphere-star atmosphere-star-seven" />
       </div>
-      <ClickRipple />
-
       {/* Sticky Blur Navbar with Light/Dark and Palette Switcher */}
       <Navbar
         name={profile?.name || settings?.site_name || "Dhinesh Lakshmanan"}

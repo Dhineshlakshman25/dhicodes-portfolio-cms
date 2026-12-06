@@ -17,7 +17,7 @@ export function ClickRipple() {
 
     const handlePointerDown = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
-      if (!(event.target instanceof Element) || !event.target.closest("#portfolio-root")) return;
+      if (!(event.target instanceof Element) || !event.target.closest("[data-public-page]")) return;
 
       const ripple = { id: nextId.current++, x: event.clientX, y: event.clientY };
       setRipples((current) => [...current.slice(-2), ripple]);
