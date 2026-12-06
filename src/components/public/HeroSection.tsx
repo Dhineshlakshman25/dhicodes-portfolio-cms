@@ -62,6 +62,9 @@ const CORE_TECH_TAGS = [
 export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [loadedAvatarUrl, setLoadedAvatarUrl] = useState<string | null>(null);
+  const avatarUrl = profile?.avatar_url?.trim() || null;
+  const isAvatarLoaded = !avatarUrl || loadedAvatarUrl === avatarUrl;
 
   const handleDirectDownload = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -255,13 +258,25 @@ export function HeroSection({ profile, socialLinks = [] }: HeroSectionProps) {
                   }}
                   className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden ring-4 ring-white/20 p-1 bg-gradient-to-tr from-[var(--theme-primary)] via-[var(--theme-secondary)] to-[var(--theme-accent)] transition-all duration-300 group-hover:scale-105"
                 >
-                  <div className="w-full h-full relative rounded-[22px] overflow-hidden bg-[var(--theme-surface)]">
+                  <div
+                    className={`hero-portrait-frame w-full h-full relative rounded-[22px] overflow-hidden bg-[var(--theme-surface)] ${
+                      avatarUrl
+                        ? `has-avatar ${isAvatarLoaded ? "is-loaded" : ""}`
+                        : "is-loaded"
+                    }`}
+                  >
                     <SafeImage
-                      src={profile?.avatar_url}
+                      src={avatarUrl}
                       alt={name}
                       fill
                       priority
-                      className="object-cover"
+                      className="hero-portrait-image object-cover"
+                      onLoad={() => {
+                        if (avatarUrl) setLoadedAvatarUrl(avatarUrl);
+                      }}
+                      onError={() => {
+                        if (avatarUrl) setLoadedAvatarUrl(avatarUrl);
+                      }}
                       fallback={
                         <div
                           style={{ color: "var(--theme-primary)" }}

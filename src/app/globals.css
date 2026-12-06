@@ -44,6 +44,448 @@ body {
   overflow-x: hidden;
 }
 
+.portfolio-loading-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--theme-primary) 12%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--theme-secondary) 9%, transparent), transparent 52%),
+    var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.portfolio-loading-screen::before,
+.portfolio-loading-screen::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.portfolio-loading-screen::before {
+  top: 48%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  opacity: 0.42;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--theme-primary) 54%, transparent) 28%,
+    color-mix(in srgb, var(--theme-accent) 48%, transparent) 52%,
+    color-mix(in srgb, var(--theme-secondary) 42%, transparent) 72%,
+    transparent
+  );
+  box-shadow: 0 0 20px color-mix(in srgb, var(--theme-primary) 26%, transparent);
+  animation: portfolio-loader-horizon 4s ease-in-out infinite alternate;
+}
+
+.portfolio-loading-screen::after {
+  inset: -20% -45%;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 39%,
+    color-mix(in srgb, var(--theme-primary) 36%, transparent) 47%,
+    color-mix(in srgb, var(--theme-text) 54%, transparent) 50%,
+    color-mix(in srgb, var(--theme-secondary) 34%, transparent) 54%,
+    transparent 62%
+  );
+  transform: translateX(-120%) skewX(-12deg);
+}
+
+.portfolio-loading-screen.is-exiting {
+  pointer-events: none;
+  animation: portfolio-loader-exit 760ms cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.portfolio-loading-screen.is-exiting::after {
+  animation: portfolio-loader-transition-sweep 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-page-enter {
+  animation: portfolio-page-arrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.portfolio-loader-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.38;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--theme-text) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--theme-text) 3%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
+}
+
+.portfolio-loader-letterbox {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.portfolio-loader-letterbox::before,
+.portfolio-loader-letterbox::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: clamp(0.75rem, 3.2vh, 1.8rem);
+  content: "";
+  background: color-mix(in srgb, var(--theme-bg) 92%, black);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--theme-bg) 55%, transparent);
+}
+
+.portfolio-loader-letterbox::before {
+  top: 0;
+}
+
+.portfolio-loader-letterbox::after {
+  bottom: 0;
+}
+
+.portfolio-loader-glow {
+  position: absolute;
+  z-index: -1;
+  width: clamp(18rem, 42vw, 36rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.16;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: portfolio-loader-drift 12s ease-in-out infinite alternate;
+}
+
+.portfolio-loader-glow-primary {
+  top: 3%;
+  left: -12%;
+  background: var(--theme-primary);
+}
+
+.portfolio-loader-glow-secondary {
+  right: -14%;
+  bottom: -16%;
+  background: var(--theme-secondary);
+  animation-delay: -5s;
+  animation-direction: alternate-reverse;
+}
+
+.portfolio-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 2.5rem, 46rem);
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  text-align: center;
+  animation: portfolio-loader-content-in 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.portfolio-loader-countdown-stage {
+  position: relative;
+  display: grid;
+  width: clamp(12rem, 38vw, 23rem);
+  height: clamp(8rem, 24vw, 13rem);
+  place-items: center;
+  margin-bottom: clamp(1.2rem, 3.5vh, 2rem);
+  perspective: 900px;
+}
+
+.portfolio-loader-countdown-stage::before,
+.portfolio-loader-countdown-stage::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.portfolio-loader-countdown-stage::before {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  opacity: 0.26;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--theme-primary) 68%, transparent) 28%,
+    color-mix(in srgb, var(--theme-secondary) 58%, transparent) 72%,
+    transparent
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--theme-primary) 30%, transparent);
+}
+
+.portfolio-loader-countdown-stage::after {
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 1px;
+  opacity: 0.14;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--theme-text) 38%, transparent) 36%,
+    color-mix(in srgb, var(--theme-primary) 45%, transparent) 65%,
+    transparent
+  );
+}
+
+.portfolio-loader-countdown {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-width: 1.65em;
+  color: transparent;
+  font-size: clamp(7.5rem, 20vw, 13rem);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px rgb(255 255 255 / 90%);
+  filter: drop-shadow(0 0 5px rgb(255 255 255 / 18%));
+  animation: portfolio-loader-count-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-loader-countdown.is-word {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.portfolio-loader-count-flash {
+  position: absolute;
+  right: 5%;
+  left: 5%;
+  z-index: 2;
+  top: 50%;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--theme-primary) 76%, transparent) 26%,
+    color-mix(in srgb, var(--theme-text) 86%, transparent) 50%,
+    color-mix(in srgb, var(--theme-accent) 72%, transparent) 74%,
+    transparent
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--theme-primary) 66%, transparent);
+  transform: scaleX(0);
+  animation: portfolio-loader-count-flash 540ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-loader-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--theme-primary);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.portfolio-loader-title {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 4.7rem);
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.portfolio-loader-title span {
+  display: block;
+  color: color-mix(in srgb, var(--theme-text) 70%, var(--theme-primary));
+}
+
+.portfolio-loader-caption {
+  margin: 1rem 0 0;
+  color: color-mix(in srgb, var(--theme-text) 70%, transparent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.portfolio-loader-track {
+  position: relative;
+  width: clamp(10rem, 52vw, 15rem);
+  height: 2px;
+  margin-top: 2rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-text) 12%, transparent);
+}
+
+.portfolio-loader-track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--theme-primary), var(--theme-secondary), var(--theme-accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--theme-primary) 60%, transparent);
+  animation: portfolio-loader-progress 1.5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.portfolio-loader-detail {
+  margin: 0.8rem 0 0;
+  color: color-mix(in srgb, var(--theme-text) 48%, transparent);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.portfolio-loader-index {
+  position: absolute;
+  z-index: 4;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: color-mix(in srgb, var(--theme-text) 42%, transparent);
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+
+.portfolio-loader-index span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--theme-accent) 80%, transparent);
+  animation: portfolio-loader-status 1.4s ease-in-out infinite;
+}
+
+@keyframes portfolio-loader-content-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes portfolio-loader-horizon {
+  from {
+    opacity: 0.18;
+    transform: scaleX(0.52);
+  }
+  to {
+    opacity: 0.56;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes portfolio-loader-count-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(68deg) translateY(34px) scale(1.28);
+    filter: drop-shadow(0 0 16px rgb(255 255 255 / 48%));
+    clip-path: inset(0 0 42% 0);
+  }
+  48% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-8deg) translateY(-4px) scale(1.04);
+    filter: drop-shadow(0 0 8px rgb(255 255 255 / 28%));
+    clip-path: inset(0);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0) translateY(0) scale(1);
+    filter: drop-shadow(0 0 5px rgb(255 255 255 / 18%));
+    clip-path: inset(0);
+  }
+}
+
+@keyframes portfolio-loader-count-flash {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes portfolio-loader-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(12px);
+  }
+}
+
+@keyframes portfolio-loader-transition-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  34% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%) skewX(-12deg);
+  }
+}
+
+@keyframes portfolio-page-arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.015) translateY(12px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes portfolio-loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes portfolio-loader-status {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes portfolio-loader-drift {
+  from {
+    transform: translate3d(-5%, -3%, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(7%, 8%, 0) scale(1.08);
+  }
+}
+
+#portfolio-root main > section {
+  scroll-margin-top: 6rem;
+}
+
 #portfolio-root main > section {
   scroll-margin-top: 6rem;
 }
@@ -244,6 +686,51 @@ body {
   animation: hero-portrait-halo 1500ms 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
+.hero-portrait-frame {
+  isolation: isolate;
+}
+
+.hero-portrait-image {
+  opacity: 0;
+  transform: scale(1.12);
+  filter: blur(10px) saturate(0.8);
+}
+
+.hero-portrait-frame.has-avatar:not(.is-loaded) .hero-portrait-image {
+  opacity: 0;
+}
+
+.hero-portrait-frame.has-avatar.is-loaded .hero-portrait-image {
+  animation: hero-portrait-develop 900ms cubic-bezier(0.18, 0.78, 0.2, 1) both;
+}
+
+.hero-portrait-frame.has-avatar::after {
+  position: absolute;
+  inset: -12% -40%;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 34%,
+    color-mix(in srgb, var(--theme-primary) 40%, white) 48%,
+    color-mix(in srgb, var(--theme-accent) 32%, white) 54%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-120%) skewX(-12deg);
+}
+
+.hero-portrait-frame.has-avatar:not(.is-loaded)::after {
+  opacity: 0.34;
+  animation: hero-portrait-loading-shimmer 1800ms ease-in-out infinite;
+}
+
+.hero-portrait-frame.has-avatar.is-loaded::after {
+  animation: hero-portrait-image-sweep 880ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .hero-entry-identity {
   animation-delay: 720ms;
 }
@@ -397,6 +884,49 @@ body {
   100% {
     opacity: 0.32;
     transform: rotate(26deg) scale(1.04);
+  }
+}
+
+@keyframes hero-portrait-develop {
+  0% {
+    opacity: 0;
+    clip-path: inset(44% 42% round 50%);
+    transform: scale(1.12);
+    filter: blur(10px) saturate(0.8);
+  }
+  58% {
+    opacity: 1;
+    clip-path: inset(10% 8% round 28%);
+    filter: blur(1px) saturate(1.08);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 round 22px);
+    transform: scale(1);
+    filter: blur(0) saturate(1);
+  }
+}
+
+@keyframes hero-portrait-loading-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(120%) skewX(-12deg);
+  }
+}
+
+@keyframes hero-portrait-image-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%) skewX(-12deg);
   }
 }
 
@@ -919,6 +1449,37 @@ body {
 }
 
 @media (max-width: 640px) {
+  .portfolio-loader-content {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .portfolio-loader-eyebrow {
+    font-size: 0.54rem;
+    letter-spacing: 0.11em;
+  }
+
+  .portfolio-loader-title {
+    font-size: clamp(1.95rem, 9vw, 2.6rem);
+  }
+
+  .portfolio-loader-countdown-stage {
+    width: min(84vw, 23rem);
+    height: clamp(8rem, 38vw, 12rem);
+  }
+
+  .portfolio-loader-countdown {
+    font-size: clamp(5.5rem, 32vw, 9rem);
+  }
+
+  .portfolio-loader-countdown.is-word {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .portfolio-loader-index {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
   .hero-entry {
     animation-duration: 540ms;
   }
@@ -1069,12 +1630,57 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portfolio-loading-screen::before {
+    animation: none;
+    opacity: 0.35;
+    transform: none;
+  }
+
+  .portfolio-loading-screen.is-exiting,
+  .portfolio-page-enter,
+  .portfolio-loader-countdown {
+    animation: none;
+  }
+
+  .portfolio-loading-screen.is-exiting::after {
+    display: none;
+  }
+
+  .portfolio-loader-glow,
+  .portfolio-loader-content,
+  .portfolio-loader-count-flash,
+  .portfolio-loader-track span,
+  .portfolio-loader-index span {
+    animation: none;
+  }
+
+  .portfolio-loader-track span {
+    left: 32%;
+    width: 36%;
+    transform: none;
+  }
+
+  .portfolio-loader-index span {
+    opacity: 1;
+    transform: none;
+  }
+
   .hero-cinematic-stage::before,
   .hero-cinematic-stage::after,
   .hero-entry-card::after,
   .hero-cover-sweep::after,
-  .hero-portrait-entry::before {
+  .hero-portrait-entry::before,
+  .hero-portrait-frame.has-avatar::after {
     display: none;
+  }
+
+  .hero-portrait-frame.has-avatar.is-loaded .hero-portrait-image,
+  .hero-portrait-frame.has-avatar:not(.is-loaded) .hero-portrait-image {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    filter: none;
+    animation: none;
   }
 
   .hero-entry,

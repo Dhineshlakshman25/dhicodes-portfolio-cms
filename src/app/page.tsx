@@ -13,7 +13,7 @@ import { ContactSection } from "@/components/public/ContactSection";
 import { Footer } from "@/components/public/Footer";
 import { ClickRipple } from "@/components/public/ClickRipple";
 import { api } from "@/lib/api-client";
-import { Loader2, Wrench, ShieldCheck } from "lucide-react";
+import { Wrench, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useTheme } from "@/context/ThemeContext";
@@ -78,7 +78,7 @@ function PortfolioView({
   return (
     <div
       id="portfolio-root"
-      className="relative isolate min-h-screen flex flex-col transition-colors duration-300 selection:bg-[var(--theme-primary)] selection:text-white"
+      className="portfolio-page-enter relative isolate min-h-screen flex flex-col transition-colors duration-300 selection:bg-[var(--theme-primary)] selection:text-white"
       style={{
         backgroundColor: "var(--theme-bg)",
         color: "var(--theme-text)",
@@ -153,6 +153,10 @@ function PortfolioView({
 
 export default function HomePage() {
   const [loading, setLoading] = useState(true);
+  const [isDataReady, setIsDataReady] = useState(false);
+  const [countdown, setCountdown] = useState(3);
+  const [isCountdownComplete, setIsCountdownComplete] = useState(false);
+  const [isLoaderExiting, setIsLoaderExiting] = useState(false);
   const [profile, setProfile] = useState<any>(null);
   const [projects, setProjects] = useState<any[]>([]);
   const [skills, setSkills] = useState<any[]>([]);
@@ -165,6 +169,39 @@ export default function HomePage() {
   const [socialLinks, setSocialLinks] = useState<any[]>([]);
   const [settings, setSettings] = useState<any>(null);
   const [themes, setThemes] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCountdown(0);
+      setIsCountdownComplete(true);
+      return;
+    }
+
+    let remaining = 3;
+    const timer = window.setInterval(() => {
+      remaining -= 1;
+      setCountdown(remaining);
+
+      if (remaining === 0) {
+        window.clearInterval(timer);
+        setIsCountdownComplete(true);
+      }
+    }, 360);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!isDataReady || !isCountdownComplete) return;
+
+    setIsLoaderExiting(true);
+    const exitDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 760;
+    const timer = window.setTimeout(() => setLoading(false), exitDuration);
+
+    return () => window.clearTimeout(timer);
+  }, [isDataReady, isCountdownComplete]);
 
   useEffect(() => {
     async function loadPortfolioData() {
@@ -215,7 +252,7 @@ export default function HomePage() {
       } catch (err) {
         console.error("Error loading portfolio data:", err);
       } finally {
-        setLoading(false);
+        setIsDataReady(true);
       }
     }
 
@@ -241,14 +278,57 @@ export default function HomePage() {
   }, [settings, profile]);
 
   if (loading) {
+    const countdownLabel =
+      countdown === 0 ? (isDataReady ? "GO" : "SYNC") : String(countdown).padStart(2, "0");
+
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#090d16] text-[#f8fafc]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-10 h-10 animate-spin text-[#38bdf8]" />
-          <span className="text-xs font-semibold tracking-wider uppercase opacity-70 text-[#f8fafc]">
-            Initializing Portfolio & Theme Engine...
-          </span>
+      <div
+        className={`portfolio-loading-screen${isLoaderExiting ? " is-exiting" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        <div className="portfolio-loader-grid" aria-hidden="true" />
+        <div className="portfolio-loader-glow portfolio-loader-glow-primary" aria-hidden="true" />
+        <div className="portfolio-loader-glow portfolio-loader-glow-secondary" aria-hidden="true" />
+        <div className="portfolio-loader-letterbox" aria-hidden="true" />
+
+        <div className="portfolio-loader-content">
+          <div className="portfolio-loader-countdown-stage" aria-hidden="true">
+            <span
+              className={`portfolio-loader-countdown${countdown === 0 ? " is-word" : ""}`}
+              key={countdownLabel}
+            >
+              {countdownLabel}
+            </span>
+            <span className="portfolio-loader-count-flash" key={`${countdownLabel}-flash`} />
+          </div>
+
+          <p className="portfolio-loader-eyebrow">DHINESH LAKSHMANAN <span>/</span> FULL STACK ENGINEER</p>
+          <h1 className="portfolio-loader-title">
+            <span>Engineering</span>
+            <span>what&apos;s next.</span>
+          </h1>
+          <p className="portfolio-loader-caption">
+            {isDataReady && isCountdownComplete
+              ? "Entering the experience"
+              : countdown === 0
+                ? "Synchronizing the experience"
+                : "The experience begins in"}
+          </p>
+
+          <div className="portfolio-loader-track" aria-hidden="true">
+            <span />
+          </div>
+          <p className="portfolio-loader-detail">Loading selected work &amp; stories</p>
         </div>
+
+        <span className="portfolio-loader-index" aria-hidden="true">
+          <span />
+          SEQUENCE / 01
+        </span>
+        <span className="sr-only">
+          {isDataReady ? "Experience ready" : "Loading experience content"}
+        </span>
       </div>
     );
   }
